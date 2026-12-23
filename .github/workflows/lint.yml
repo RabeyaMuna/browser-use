@@ -1,34 +1,41 @@
 name: lint
 on: push
 
+env:
+  # the project has no lock file, so uv resolves dependencies at run time; resolve them as of the code's date
+  UV_EXCLUDE_NEWER: '2025-06-25T08:34:50Z'
+
 jobs:
   lint-syntax:
     name: syntax-errors
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest at the code's date (it is now 26.04)
     steps:
     - uses: actions/checkout@v4
     - uses: astral-sh/setup-uv@v5
       with:
+        version: "0.7.14" # uv release of the code's date
         enable-cache: true
     - run: uv run ruff check --no-fix --select PLE
 
   lint-style:
     name: code-style
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest at the code's date (it is now 26.04)
     steps:
     - uses: actions/checkout@v4
     - uses: astral-sh/setup-uv@v5
       with:
+        version: "0.7.14" # uv release of the code's date
         enable-cache: true
     - run: uv run pre-commit run --all-files --show-diff-on-failure
 
   lint-typecheck:
     name: type-checker
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest at the code's date (it is now 26.04)
     steps:
     - uses: actions/checkout@v4
     - uses: astral-sh/setup-uv@v6
       with:
+        version: "0.7.14" # uv release of the code's date
         enable-cache: true
     - run: uv sync --dev --all-extras    # install extras for examples to avoid pyright missing imports errors
     - run: uv run pyright
