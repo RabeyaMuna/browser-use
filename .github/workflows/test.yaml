@@ -2,6 +2,10 @@ name: test
 
 on: push
 
+env:
+  # the project has no lock file, so uv resolves dependencies at run time; resolve them as of the code's date
+  UV_EXCLUDE_NEWER: '2025-05-06T09:57:42Z'
+
 jobs:
   tests:
     name: ${{ matrix.test }}
@@ -44,6 +48,7 @@ jobs:
     - name: Setup uv
       uses: astral-sh/setup-uv@v6
       with:
+        version: "0.7.2" # uv release of the code's date
         enable-cache: true
         activate-environment: true
 
