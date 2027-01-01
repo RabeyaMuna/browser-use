@@ -1,6 +1,11 @@
 name: lint
 on: push
 
+env:
+  # the project has no lock file, so uv resolves today's packages (pyright, anthropic, ...), whose newer types
+  # make pyright fail on this code: resolve them as of the code's date
+  UV_EXCLUDE_NEWER: '2025-07-01T21:20:50Z'
+
 jobs:
   lint-syntax:
     name: syntax-errors
